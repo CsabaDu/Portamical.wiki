@@ -1,6 +1,4 @@
-# Introduction
-
-## Portamical Ecosystem
+# Portamical Ecosystem
 
 Portamical is a modular .NET library ecosystem that provides a **universal test data model** consumed by adapters for every major .NET test framework. The ecosystem consists of:
 
@@ -13,7 +11,7 @@ Portamical is a modular .NET library ecosystem that provides a **universal test 
 
 ---
 
-## The Problem It Solves
+# The Problem It Solves
 
 | Traditional Approach | Portamical Approach |
 |---------------------|---------------------|
@@ -27,7 +25,7 @@ Portamical is a modular .NET library ecosystem that provides a **universal test 
 
 ---
 
-## Core Innovation: Identity-Driven Test Cases
+# Core Innovation: Identity-Driven Test Cases
 
 Every test data object in Portamical has a **deterministic identity** derived from its `TestCaseName` property:
 
@@ -45,9 +43,9 @@ This identity enables:
 
 ---
 
-## When to Use vs. When Not to Use
+# When to Use vs. When Not to Use
 
-### Key Features
+## Key Features
 
 - ✅ **Multi-framework support** — One data source feeds MSTest, NUnit, xUnit v2, and xUnit v3
 - ✅ **Strong typing** — Generic `TestData<T1, ..., T9>` with up to 9 type parameters
@@ -57,7 +55,7 @@ This identity enables:
 - ✅ **Pattern matching** — `IReturns` / `IThrows` marker interfaces enable `is`/`switch` discrimination
 - ✅ **Zero test-runtime dependencies** — Core has no external NuGet dependencies
 
-### Tradeoffs and Considerations
+## Tradeoffs and Considerations
 
 - ⚠️ **Learning curve** — The layered architecture requires understanding Identity → TestData → Patterns → Strategy
 - ⚠️ **.NET 10 only** — Targets `net10.0`; not usable on older runtimes
