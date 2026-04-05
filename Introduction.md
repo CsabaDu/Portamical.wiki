@@ -79,7 +79,7 @@ TestData<int, string, DateTime>                // 3 args
 - **Zero dependencies** on test frameworks:  
 ```csharp
 // Define once in Portamical.Core
-public static IEnumerable<TestData<int, int>> AddCases()
+public static IEnumerable<TestData<int, int>> Args()
 {
     yield return CreateTestData(
         definition: "adding positives",
