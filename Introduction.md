@@ -5,9 +5,11 @@ Portamical is a modular .NET library ecosystem that provides a **universal test 
 - **Portamical.Core** - Framework-agnostic data model, identity system, factories, validation, and strategy enums
 - **Portamical** - Shared converters, assertions, and test base classes used by all adapters
 - **Portamical.MSTest** - MSTest 4 adapter (DynamicData integration)
-- **Portamical.NUnit** - NUnit 4 adapter (TestCaseSource integration)
-- **Portamical.xUnit_v3** - xUnit v3 adapter (TheoryData / ITheoryDataRow integration)
-- **Portamical.xUnit** - xUnit v2 legacy adapter
+- **Portamical.NUnit** - NUnit 4 adapter (TestCaseData / TestCaseSource integration)
+- **Portamical.xUnit_v3** - xUnit v3 adapter (TheoryData / ITheoryDataRow / MemberData integration)
+- **Portamical.xUnit** - xUnit v2 legacy adapter (MemberData integration)
+
+![Portamical_Namespaces_Hierarchy](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Namespaces_Hierarchy.svg)
 
 ---
 
@@ -27,9 +29,9 @@ Portamical is a modular .NET library ecosystem that provides a **universal test 
 
 # Key Features
 
-## **Self-documenting test names (Core Innovation)**
+## **Identity-Driven Test Cases (Core Innovation)**
 
-- **Human-readable display name**
+- **Self-documenting, human-readable test names**
 ```test
 "definition => result"
 ```
@@ -109,18 +111,18 @@ public void Test(TestData<int, int> testData) { ... }
 
 ## **Semantic specialization**
 
-- **Pattern Matching**:
-```csharp
-if (testData is IReturns returns) { ... }
-```
-![Portamical_Core_Markers_Choice](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Core_Markers_Choice.svg)
-
 - **Specialized types for result expectations:**
 ```csharp
 TestData<T1, T2, T3>                // For general test purposes
 TestDataReturns<TStruct, T1, T2>    // For methods returning values
 TestDataThrows<TException, T1>      // For exception tests
 ```
+
+- **Pattern Matching**:
+```csharp
+if (testData is IReturns returns) { ... }
+```
+![Portamical_Core_Markers_Choice](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Core_Markers_Choice.svg)
 
 ---
 
