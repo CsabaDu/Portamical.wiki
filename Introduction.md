@@ -6,8 +6,8 @@ Portamical is a modular .NET library ecosystem that provides a **universal test 
 - **Portamical** - Shared converters, assertions, and test base classes used by all adapters
 - **Portamical.MSTest** - MSTest 4 adapter (DynamicData integration)
 - **Portamical.NUnit** - NUnit 4 adapter (TestCaseData / TestCaseSource integration)
-- **Portamical.xUnit_v3** - xUnit v3 adapter (TheoryData / ITheoryDataRow / MemberData integration)
 - **Portamical.xUnit** - xUnit v2 legacy adapter (MemberData integration)
+- **Portamical.xUnit_v3** - xUnit v3 adapter (TheoryData / ITheoryDataRow / MemberData integration)
 
 ![Portamical_Namespaces_Hierarchy](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Namespaces_Hierarchy.svg)
 
