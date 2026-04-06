@@ -1,12 +1,8 @@
+
+
 # Portamical Ecosystem
 
-## **Layered Design: Onion Architecture & Hexagonal Architecture**
-
-Portamical is a modular .NET library ecosystem that provides a **universal test data model** consumed by adapters for every major .NET test framework. The ecosystem consists of three layers. This structure applies two compatible views.
-
-![Portamical_Packages_Dependencies](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Packages_Dependencies.svg)
-
----
+Portamical is a modular .NET library ecosystem that provides a **universal test data model** consumed by adapters for every major .NET test framework.
 
 **Reading the Diagrams**
 
@@ -19,6 +15,14 @@ Portamical is a modular .NET library ecosystem that provides a **universal test 
   - 🔵 ***Blue (abstract)*** - Abstract base classes
   - 🔵 **Blue (concrete)** - Concrete implementations
   - 🔵 <u>**Blue (static)**</u> - Static utility classes
+
+---
+
+## **Layered Design: Onion Architecture & Hexagonal Architecture**
+
+The ecosystem consists of three layers. This structure applies two compatible views.
+
+![Portamical_Packages_Dependencies](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Packages_Dependencies.svg)
 
 ---
 
