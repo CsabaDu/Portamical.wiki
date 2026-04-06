@@ -1,4 +1,6 @@
+# Index
 
+---
 
 # Portamical Ecosystem
 
@@ -42,25 +44,33 @@ The ecosystem consists of three layers. This structure applies two compatible vi
 
 ## **Adapter Layer**
 
-### **Portamical.MSTest** - MSTest 4 adapter (DynamicData integration)
+### **Portamical.MSTest**
+
+- **MSTest 4** adapter (`DynamicData` integration)
 
 ![Portamical_MSTest_Dependencies](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_MSTest_Dependencies.svg)
 
 ---
 
-### **Portamical.NUnit** - NUnit 4 adapter (TestCaseData / TestCaseSource integration)
+### **Portamical.NUnit**
+
+- **NUnit 4** adapter (`TestCaseData` / `TestCaseSource` integration)
 
 ![Portamical_NUnit_Dependencies](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_NUnit_Dependencies.svg)
 
 ---
 
-### **Portamical.xUnit** - xUnit v2 legacy adapter (MemberData integration)
+### **Portamical.xUnit**
+
+- **xUnit v2 legacy** adapter (`MemberData` integration)
 
 ![Portamical_xUnit_Dependencies](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_xUnit_Dependencies.svg)
 
 ---
 
-### **Portamical.xUnit_v3** - xUnit v3 adapter (TheoryData / ITheoryDataRow / MemberData integration)
+### **Portamical.xUnit_v3**
+
+- **xUnit v3** adapter (`TheoryData` / `ITheoryDataRow` / `MemberData` integration)
 
 ![Portamical_xUnit_v3_Dependencies](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_xUnit_v3_Dependencies.svg)
 
