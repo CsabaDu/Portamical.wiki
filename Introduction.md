@@ -33,8 +33,8 @@
 
 [When to Use vs. When Not to Use]()  
 - [⚠️ **Tradeoffs and Considerations**]()  
-- [✅ **Use Portamical when:**]()  
-- [❌ **Don't use Portamical when:**]() 
+- [✅ **Use Portamical When**]()  
+- [❌ **Don't Use Portamical When**]() 
  
 ---
 
@@ -280,7 +280,7 @@ const int MaxArity = 9;
 
 ---
 
-## ✅ **Use Portamical when:**  
+## ✅ **Use Portamical When**  
 
 - You maintain a shared test data library consumed by multiple test projects
 - You need to switch or support multiple test frameworks simultaneously
@@ -289,7 +289,7 @@ const int MaxArity = 9;
 
 ---
 
-## ❌ **Don't use Portamical when:**
+## ❌ **Don't Use Portamical When**
 
 - You have a single small test project with a few inline cases
 - You never plan to switch test frameworks
