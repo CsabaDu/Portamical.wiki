@@ -1,5 +1,38 @@
 # Index
 
+[Portamical Ecosystem]()  
+- [**Layered Design: Onion Architecture & Hexagonal Architecture**]()  
+- [**Domain Layer - Ports**]()  
+- [**Application Layer - Shared Adapter Surface**]()  
+- [**Adapter Layer**]()  
+  - [**Portamical.MSTest**]()  
+  - [**Portamical.NUnit**]()  
+  - [**Portamical.xUnit**]()  
+  - [**Portamical.xUnit_v3**]()  
+[The Problem It Solves]()  
+[Key Features]()  
+- [**Identity-Driven Test Cases (Core Innovation)**]()  
+  - [**Self-documenting, human-readable test names**]()  
+  - [**Equality by Name**]()  
+  - [**Automatic Deduplication**]()  
+  - [**Test Runner Integration**]()  
+- [**Immutability and Thread Safety**]()  
+  - [**Strongly-Typed Test Data**]()  
+  - [**No Shared Mutable State**]()  
+- [**Multi-Framework Support**]() 
+  - [**Framework-Agnostic Core**]()  
+  - [**Native Test Framework Adapters**]()  
+- [**Semantic specialization**]()  
+  - [**Specialized types for result expectations**]()  
+  - [**Pattern Matching**]()  
+- [**T4 code generation**]()  
+  - [**Single source of truth for arity configuration**]()  
+  - [**Regeneration**]()  
+[When to Use vs. When Not to Use]()  
+- [⚠️ **Tradeoffs and Considerations**]()  
+- [✅ **Use Portamical when:**]()  
+- [❌ **Don't use Portamical when:**]() 
+ 
 ---
 
 # Portamical Ecosystem
@@ -128,11 +161,11 @@ set.Add(testData1);  // Ignored (duplicate)
 
 ---
 
-## **Immutability and thread safety**
+## **Immutability and Thread Safety**
 
-### **Strongly-typed test data** with IntelliSense support
+### **Strongly-Typed Test Data**
 
-Generic `TestData<T1, ..., T9>` up to 9 generic arguments with compile-time safety:
+Generic `TestData<T1, ..., T9>` up to 9 generic arguments with compile-time safety and IntelliSense support:
 
 ```csharp
 TestData<int>                                  // 1 arg
@@ -143,7 +176,7 @@ TestData<int, string, DateTime>                // 3 args
 
 ---
 
-### **No shared mutable state**:
+### **No Shared Mutable State**
   - `init`-only properties
   - Stateless `TestBase`
 
@@ -151,7 +184,7 @@ TestData<int, string, DateTime>                // 3 args
 
 ---
 
-## **Multi-framework support**
+## **Multi-Framework Support**
 
 ### **Framework-Agnostic Core**  
 
@@ -168,9 +201,9 @@ public static IEnumerable<TestData<int, int>> Args()
 
 ---
 
-### **Consume everywhere:**
+### **Native Test Framework Adapters**
 
-Cross-framework test data portability (switching between MSTest, NUnit, xUnit v2, and xUnit v3)
+"Write once, use everywhere" - Cross-framework test data portability (switching between MSTest, NUnit, xUnit v2, and xUnit v3):
 
 ```csharp
 // xUnit v3
@@ -190,7 +223,7 @@ public void Test(TestData<int, int> testData) { ... }
 
 ## **Semantic specialization**
 
-### **Specialized types for result expectations:**
+### **Specialized types for result expectations**
 
 ```csharp
 TestData<T1, T2, T3>                // For general test purposes
@@ -223,7 +256,7 @@ const int MaxArity = 9;
 
 ---
 
-### **Regenerates**
+### **Regeneration**
 
 - `TestDataFactory.generated.cs` - 27 factory methods (9 × 3 types)
 - `TestData.generated.cs` - 9 generic overloads
@@ -244,7 +277,7 @@ const int MaxArity = 9;
 
 ---
 
-## ✅ **Use Portamical when:**
+## ✅ **Use Portamical when:**  
 
 - You maintain a shared test data library consumed by multiple test projects
 - You need to switch or support multiple test frameworks simultaneously
