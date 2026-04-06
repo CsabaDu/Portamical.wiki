@@ -9,7 +9,9 @@
   - [**Portamical.NUnit**]()  
   - [**Portamical.xUnit**]()  
   - [**Portamical.xUnit_v3**]()  
+
 [The Problem It Solves]()  
+
 [Key Features]()  
 - [**Identity-Driven Test Cases (Core Innovation)**]()  
   - [**Self-documenting, human-readable test names**]()  
@@ -28,6 +30,7 @@
 - [**T4 code generation**]()  
   - [**Single source of truth for arity configuration**]()  
   - [**Regeneration**]()  
+
 [When to Use vs. When Not to Use]()  
 - [⚠️ **Tradeoffs and Considerations**]()  
 - [✅ **Use Portamical when:**]()  
