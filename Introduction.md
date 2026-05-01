@@ -510,7 +510,7 @@ Creating 1000 test data objects: ~10 microseconds total overhead (negligible).
 - ✅ No vendor lock-in at the data model level
 - ⚠️ Switching frameworks requires changing adapter package, not test data
 
-**⚠️ Tradeoff to consider:**
+**Tradeoff to consider:**
 - **If you only need framework-specific features without portability**, using the framework directly (e.g., plain `TestCaseData`, `DynamicDataAttribute`, `TheoryData<T>`, `DataSourceGeneratorAttribute<T>`) is simpler than adding Portamical's abstraction layer
 - **Portamical's value is portability + identity**, not feature access alone
 - The adapter layer adds indirection - justified when you need cross-framework consistency, but overhead if you don't
