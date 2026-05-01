@@ -138,14 +138,18 @@ Two test data instances are equal if their `TestCaseName` properties match, rega
 
 ### ✅ Use Portamical When
 
-- **Multi-framework projects** - Testing the same logic across xUnit, MSTest, NUnit or TUnit
-- **Large test suites** - 100+ parameterized test cases requiring organization
+- **Multi-framework projects** - Testing the same logic across xUnit, MSTest, NUnit, or TUnit
+- **Large test suites** - 100+ parameterized test cases requiring organization and maintenance
 - **Complex test data** - Multiple arguments (up to 9) with different types
-- **Exception testing** - Need to validate exception type, message, and properties
+- **Exception testing** - Need to validate exception type, message, and properties consistently
 - **Return-value testing** - Explicit expected outcomes with value-type constraints
-- **Cross-team consistency** - Standardizing test data modeling across teams
+- **Cross-team consistency** - Standardizing test data modeling across teams or organizations
 - **Async testing** - Modern async/await patterns with zero-allocation assertions
-- **Self-documenting tests** - Requirement for human-readable test names
+- **Self-documenting tests** - Requirement for human-readable test names in test explorers and CI/CD reports
+- **Test data reusability** - Same test scenarios used across multiple test classes or projects
+- **Deduplication requirements** - Need to eliminate duplicate test cases automatically
+- **Type safety is critical** - Compile-time guarantees prevent runtime casting errors
+- **Framework migration planned** - Anticipating future switch between test frameworks
 
 ### ❌ Consider Alternatives When
 
