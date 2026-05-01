@@ -60,7 +60,7 @@ At the heart of Portamical is the concept of **test case identity**. Every test 
 "Valid name and dateOfBirth is equal with the current day => creates BirthDay instance"
 "name is null => throws ArgumentNullException"
 "other is null => returns -1"
-"Valid email format => validation success"
+"Valid email format => validation succeeds"
 ```
 
 ### What Identity Enables
