@@ -398,14 +398,25 @@ PortamicalAssert.ThrowsDetails(
 
 ### 7. Native Framework Adapters
 
-Each framework adapter is a thin layer (typically <250 lines):
+Each framework adapter is a thin layer (typically <350 lines of code):
 
-| Adapter | Complexity | Key Integration |
-|---------|------------|-----------------|
-| **MSTest** | Simple (~150 lines) | `PortamicalDataAttribute` with `DynamicDataDisplayName` |
-| **xUnit v2** | Moderate (~180 lines) | `PortamicalDataAttribute`, `TestDataProvider<T>` |
-| **NUnit** | Moderate (~190 lines) | `PortamicalDataAttribute`, `TestCaseTestData` wrapper |
-| **xUnit v3** | Complex (~250 lines) | `ITheoryTestDataRow` implementation, `TheoryTestData<T>` |
+| Adapter | Complexity | Lines of Code | Key Integration |
+|---------|------------|---------------|-----------------|
+| **MSTest** | Simple | ~150 | `PortamicalDataAttribute` decorates `DynamicDataAttribute` with `DynamicDataDisplayName` |
+| **xUnit v2** | Moderate | ~180 | `TestDataProvider<T> : TheoryData<T>` with Portamical population |
+| **NUnit** | Moderate | ~190 | `TestCaseTestData : TestCaseData` with `.SetDescription()`, `.SetName()`, `.Returns()` |
+| **TUnit** | Complex | ~300 | `PortamicalDataAttribute<T> : DataSourceGeneratorAttribute<T>` (sync) and `PortamicalAsyncDataAttribute<T> : AsyncDataSourceGeneratorAttribute<T>` (async) |
+| **xUnit v3** | Complex | ~250 | Implements `ITheoryTestDataRow`, wraps in `TheoryTestData<T>` |
+
+**Example (TUnit - Async-First):**
+```csharp
+[Test, PortamicalData(() => TestDataSource.GetArgs())]
+public async Task Test(TestData<int> testData)
+{
+    // Async-first assertions with zero-allocation success paths
+    await PortamicalAssert.DoesNotThrow(() => Sut.Method(testData.Arg1));
+}
+```
 
 **Example (MSTest):**
 ```csharp
