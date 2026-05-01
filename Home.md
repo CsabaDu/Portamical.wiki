@@ -8,7 +8,7 @@ A Universal, Identity-Driven Test Data Modeling Framework for .NET
 
 > **Write test data once. Run it on xUnit v2, xUnit v3, MSTest 4, NUnit 4 and TUnit - without rewriting tests or losing strong typing.**
 
-Portamical is the **test data abstraction layer** missing from the .NET testing ecosystem. It treats test data as **first-class domain objects** with deterministic identity, enabling automatic deduplication, framework portability, and self-documenting test names.  It provides async-first, framework-agnostic assertion methods with delegate injection, complemented by native framework adapters that integrate seamlessly with xUnit, MSTest, NUnit, and TUnit.
+Portamical is the **test data abstraction layer** missing from the .NET testing ecosystem. It treats test data as **first-class domain objects** with deterministic identity, enabling automatic deduplication, framework portability, and self-documenting test names.  It provides **async-first**, **framework-agnostic** assertion methods with delegate injection, complemented by **native framework adapters** that integrate seamlessly with xUnit, MSTest, NUnit, and TUnit.
 
 ---
 
