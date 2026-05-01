@@ -15,20 +15,21 @@ Portamical is the **test data abstraction layer** missing from the .NET testing 
 ## Table of Contents
 
 ### Getting Started  
-**[Introduction](./Introduction)** - Core concepts, problem statement, and when to use Portamical  
-**[Quick Start](./Quick-Start)** - Install, create test data, and run your first tests  
+- **[Introduction](./Introduction)** - Core concepts, problem statement, and when to use Portamical  
+- **[Quick Start](./Quick-Start)** - Install, create test data, and run your first tests  
 
 ### Architecture & Design  
-**[Portamical Ecosystem](./Portamical-Ecosystem)** - Architecture overview, modules, and design patterns  
-**[Portamical.Core](./Portamical.Core)** - Four-layered test data model, factories, and T4 code generation  
+- **[Portamical Ecosystem](./Portamical-Ecosystem)** - Architecture overview, modules, and design patterns  
+- **[Portamical.Core](./Portamical.Core)** - Four-layered test data model, factories, and T4 code generation  
 
 ### Framework Adapters  
-**[Portamical (Shared Module)](./Portamical-Shared)** - Converters, assertions, and base classes  
-**[Portamical.MSTest](./Portamical.MSTest)** - MSTest 4 integration  
-**[Portamical.NUnit](./Portamical.NUnit)** - NUnit 4 integration  
-**[Portamical.xUnit_v3](./Portamical.xUnit_v3)** - xUnit v3 integration  
-**[Portamical.xUnit](./Portamical.xUnit)** - xUnit v2 integration  
-**[Portamical.TUnit](./Portamical.TUnit)** - TUnit integration  
+- **[Portamical (Shared Module)](./Portamical-Shared)** - Converters, assertions, and base classes  
+- **[Portamical.MSTest](./Portamical.MSTest)** - MSTest 4 integration  
+- **[Portamical.NUnit](./Portamical.NUnit)** - NUnit 4 integration  
+- **[Portamical.xUnit_v3](./Portamical.xUnit_v3)** - xUnit v3 integration  
+- **[Portamical.xUnit](./Portamical.xUnit)** - xUnit v2 integration  
+- **[Portamical.TUnit](./Portamical.TUnit)** - TUnit integration  
+
 ---
 
 ## Links
