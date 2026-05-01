@@ -3,10 +3,10 @@ A Universal, Identity-Driven Test Data Modeling Framework for .NET
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![.NET 10](https://img.shields.io/badge/.NET-10.0-purple.svg)](https://dotnet.microsoft.com/)
-[![Version](https://img.shields.io/badge/version-2.0.0-orange.svg)](https://github.com/CsabaDu/Portamical/releases)
+[![Version](https://img.shields.io/badge/version-3.0.0-orange.svg)](https://github.com/CsabaDu/Portamical/releases)
 [![C#](https://img.shields.io/badge/language-C%23-239120.svg)](https://docs.microsoft.com/dotnet/csharp/)
 
-> **Write test data once. Run it on xUnit v2, xUnit v3, MSTest 4, and NUnit 4—without rewriting tests or losing strong typing.**
+> **Write test data once. Run it on xUnit v2, xUnit v3, MSTest 4, NUnit 4 and TUnit - without rewriting tests or losing strong typing.**
 
 Portamical is the **test data abstraction layer** missing from the .NET testing ecosystem. It treats test data as **first-class domain objects** with deterministic identity, enabling automatic deduplication, framework portability, and self-documenting test names.
 
@@ -14,27 +14,52 @@ Portamical is the **test data abstraction layer** missing from the .NET testing 
 
 ## Table of Contents
 
-1. **[Introduction](./Introduction)** — The problem, core innovation, and when to use Portamical
-2. **[Quick Start](./Quick-Start)** — Get up and running in 5 minutes
-3. **[Portamical Ecosystem](./Portamical-Ecosystem)** — Architecture, patterns, and module structure
-4. **[Portamical.Core](./Portamical.Core)** — The framework-agnostic domain layer
-5. **[Portamical (Shared Module)](./Portamical-(Shared-Module))** — Framework-agnostic converters and utilities
-6. **[Portamical.MSTest](./Portamical.MSTest)** — MSTest 4 adapter
-7. **[Portamical.NUnit](./Portamical.NUnit)** — NUnit 4 adapter
-8. **[Portamical.xUnit_v3](./Portamical.xUnit_v3)** — xUnit v3 adapter
-9. **[Portamical.xUnit (v2)](./Portamical.xUnit-(v2))** — xUnit v2 legacy adapter
+### Getting Started  
+**[Introduction](./Introduction)** - Core concepts, problem statement, and when to use Portamical  
+**[Quick Start](./Quick-Start)** - Install, create test data, and run your first tests  
+
+### Architecture & Design  
+**[Portamical Ecosystem](./Portamical-Ecosystem)** - Architecture overview, modules, and design patterns  
+**[Portamical.Core](./Portamical.Core)** - Four-layered test data model, factories, and T4 code generation  
+
+### Framework Adapters  
+**[Portamical (Shared Module)](./Portamical-Shared)** - Converters, assertions, and base classes  
+**[Portamical.MSTest](./Portamical.MSTest)** - MSTest 4 integration  
+**[Portamical.NUnit](./Portamical.NUnit)** - NUnit 4 integration  
+**[Portamical.xUnit_v3](./Portamical.xUnit_v3)** - xUnit v3 integration  
+**[Portamical.xUnit](./Portamical.xUnit)** - xUnit v2 integration  
+**[Portamical.TUnit](./Portamical.TUnit)** - TUnit integration  
+---
+
+## Links
+
+- **GitHub:** https://github.com/CsabaDu/Portamical
+- **Documentation:** https://github.com/CsabaDu/Portamical/blob/master/README.md
+- **Issues:** https://github.com/CsabaDu/Portamical/issues
+- **NuGet:** https://www.nuget.org/packages/Portamical.Core
+- **License:** [MIT](https://github.com/CsabaDu/Portamical/blob/master/LICENSE.txt)
 
 ---
 
-## Quick Links
+**Key Features:**
+- Async-first architecture with zero-allocation `ValueTask`
+- Identity-driven test data with automatic deduplication
+- Framework-agnostic design (xUnit, MSTest, NUnit, TUnit)
+- Strongly typed generics (up to 9 arguments)
+- T4-generated immutable DTOs
 
-- [NuGet Packages](https://www.nuget.org/packages?q=Portamical)
-- [Report Issues](https://github.com/CsabaDu/Portamical/issues)
-- [License (MIT)](https://github.com/CsabaDu/Portamical/blob/master/LICENSE.txt)
+See [Changelog](https://github.com/CsabaDu/Portamical/blob/master/README.md#changelog) for version history.
 
 ---
 
-**Made by [CsabaDu](https://github.com/CsabaDu)**  
+## Project Lineage
+
+`Portamical` is the **continuation and successor** of `CsabaDu.DynamicTestData` and `CsabaDu.DynamicTestData.Light` (both MIT-licensed, now legacy/unsupported).
+
+---
+
+**Made by [CsabaDu](https://github.com/CsabaDu)**
+
 *Portamical: Test data as a domain, not an afterthought.*
 
 ---
