@@ -43,11 +43,11 @@ Portamical is the **test data abstraction layer** missing from the .NET testing 
 ---
 
 **Key Features:**
-- Async-first architecture with zero-allocation `ValueTask`
 - Identity-driven test data with automatic deduplication
-- Framework-agnostic design (xUnit, MSTest, NUnit, TUnit)
-- Strongly typed generics (up to 9 arguments)
-- T4-generated immutable DTOs
+- Strongly typed,  immutable generic DTOs (T4-generated, up to 9 arguments)
+- Framework-agnostic design
+- Async-first architecture with zero-allocation `ValueTask`
+- Test-framework native adapters (xUnit, MSTest, NUnit, TUnit)
 
 See [Changelog](https://github.com/CsabaDu/Portamical/blob/master/README.md#changelog) for version history.
 
