@@ -55,7 +55,7 @@ See [Changelog](https://github.com/CsabaDu/Portamical/blob/master/README.md#chan
 
 ## Project Lineage
 
-`Portamical` is the **continuation and successor** of `CsabaDu.DynamicTestData` and `CsabaDu.DynamicTestData.Light` (both MIT-licensed, now legacy/unsupported).
+`Portamical` is the **continuation and successor** of `CsabaDu.DynamicTestData` ecosystem (MIT-licensed, now legacy/unsupported).
 
 ---
 
