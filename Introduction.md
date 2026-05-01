@@ -384,8 +384,8 @@ PortamicalAssert.ThrowsDetails(
     attempt: () => Sut.Method(null),
     expected: new ArgumentNullException("paramName"),
     catchException: CatchException,
-    assertIsType: IsTypeOf,
-    assertEquality: AssertEquality<string>(),
+    assertIsType: IsTypeOf,                   // New public assertion
+    assertEquality: AssertEquality<string>(), // Private helper method
     assertFail: Assert.Fail);
 ```
 
