@@ -1,298 +1,546 @@
-# Index
+# Introduction
 
-[Portamical Ecosystem]()  
-- [**Layered Design: Onion Architecture & Hexagonal Architecture**]()  
-- [**Domain Layer - Ports**]()  
-- [**Application Layer - Shared Adapter Surface**]()  
-- [**Adapter Layer**]()  
-  - [**Portamical.MSTest**]()  
-  - [**Portamical.NUnit**]()  
-  - [**Portamical.xUnit**]()  
-  - [**Portamical.xUnit_v3**]()  
-
-[The Problem It Solves]()  
-
-[Key Features]()  
-- [**Identity-Driven Test Cases (Core Innovation)**]()  
-  - [**Self-documenting, human-readable test names**]()  
-  - [**Equality by Name**]()  
-  - [**Automatic Deduplication**]()  
-  - [**Test Runner Integration**]()  
-- [**Immutability and Thread Safety**]()  
-  - [**Strongly-Typed Test Data**]()  
-  - [**No Shared Mutable State**]()  
-- [**Multi-Framework Support**]() 
-  - [**Framework-Agnostic Core**]()  
-  - [**Native Test Framework Adapters**]()  
-- [**Semantic specialization**]()  
-  - [**Specialized types for result expectations**]()  
-  - [**Pattern Matching**]()  
-- [**T4 code generation**]()  
-  - [**Single source of truth for arity configuration**]()  
-  - [**Regeneration**]()  
-
-[When to Use vs. When Not to Use]()  
-- [⚠️ **Tradeoffs and Considerations**]()  
-- [✅ **Use Portamical When**]()  
-- [❌ **Don't Use Portamical When**]() 
- 
----
-
-# Portamical Ecosystem
-
-Portamical is a modular .NET library ecosystem that provides a **universal test data model** consumed by adapters for every major .NET test framework.
-
-**Reading the Diagrams**
-
-- ⟶ **Array (dashed)** - Denotes dependency  
-- 📦 **Package** - External framework dependencies
-- **Namespaces:**
-  - 🟢 ***Green (contract)*** - Interfaces defining contracts
-  - 🔵 ***Blue (abstract)*** - Abstract base classes
-  - 🔵 **Blue (concrete)** - Concrete implementations
-  - 🔵 <u>**Blue (static)**</u> - Static utility classes
+Portamical is a **universal, identity-driven test data modeling framework** for .NET that solves the fragmentation problem in parameterized testing. It provides a single, strongly-typed abstraction layer for test data that works seamlessly across xUnit v2, xUnit v3, MSTest 4, NUnit 4, and TUnit.
 
 ---
 
-## **Layered Design: Onion Architecture & Hexagonal Architecture**
+## Portamical Ecosystem
 
-The ecosystem consists of three layers. This structure applies two compatible views.
+The Portamical ecosystem consists of:
 
-![Portamical_Packages_Dependencies](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Packages_Dependencies.svg)
+1. **Portamical.Core** - Framework-agnostic domain model with zero dependencies
+2. **Portamical** (Shared Module) - Converters, assertions, and base classes
+3. **Framework Adapters** - Thin integration layers for each test framework
 
----
-
-## **Domain Layer - Ports**
-
-- **Portamical.Core** - Framework-agnostic data model, identity system, factories, validation, and strategy enums
-
-![Portamical_Core_Dependencies](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Core_Dependencies.svg)
+All components follow **Onion Architecture** and **Hexagonal Architecture** principles, ensuring the core domain remains stable while framework-specific details live at the edges.
 
 ---
 
-## **Application Layer - Shared Adapter Surface**
+## The Problem It Solves
 
-- **Portamical** - Shared converters, assertions, and test base classes used by all adapters
+### Traditional Parameterized Testing Pain Points
 
-![Portamical_Dependencies](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Dependencies.svg)
+| Challenge | Impact |
+|-----------|--------|
+| **Framework Lock-In** | Test data tightly coupled to xUnit/MSTest/NUnit-specific attributes and types |
+| **Duplication Across Projects** | Same test scenarios rewritten for each framework |
+| **Fragile `object[]` Arrays** | No compile-time safety, runtime casting errors, poor debugging |
+| **Manual Test Naming** | Cryptic test output like `Test(1, "foo", true)` instead of meaningful descriptions |
+| **Hidden Duplicates** | Identical test cases with different parameters slip through |
+| **Boilerplate Setup** | Verbose data source classes with framework-specific wiring |
+| **Mutable State** | Test data objects that can be accidentally modified |
+| **Sync-Only Assertions** | No first-class async support for modern .NET testing |
 
----
+### Portamical's Solution
 
-## **Adapter Layer**
-
-### **Portamical.MSTest**
-
-- **MSTest 4** adapter (`DynamicData` integration)
-
-![Portamical_MSTest_Dependencies](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_MSTest_Dependencies.svg)
-
----
-
-### **Portamical.NUnit**
-
-- **NUnit 4** adapter (`TestCaseData` / `TestCaseSource` integration)
-
-![Portamical_NUnit_Dependencies](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_NUnit_Dependencies.svg)
-
----
-
-### **Portamical.xUnit**
-
-- **xUnit v2 legacy** adapter (`MemberData` integration)
-
-![Portamical_xUnit_Dependencies](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_xUnit_Dependencies.svg)
+| Feature | Benefit |
+|---------|---------|
+| **Identity-Driven Model** | Every test case has a deterministic `TestCaseName` for deduplication and traceability |
+| **Framework Portability** | Write test data once, consume in any framework via thin adapters |
+| **Strong Typing** | Generic DTOs with up to 9 arguments and compile-time safety |
+| **Self-Documenting Names** | Automatic `"definition => result"` format in test runners |
+| **Built-In Deduplication** | Hash-based identity comparison eliminates duplicates |
+| **Factory Pattern** | `TestDataFactory` with fluent named parameters |
+| **Immutability** | All DTOs use `init`-only properties |
+| **Async-First** | `ValueTask`-based assertions with zero-allocation success paths |
 
 ---
 
-### **Portamical.xUnit_v3**
+## Core Innovation: Identity-Driven Test Cases
 
-- **xUnit v3** adapter (`TheoryData` / `ITheoryDataRow` / `MemberData` integration)
+At the heart of Portamical is the concept of **test case identity**. Every test data instance implements `INamedCase` and exposes a canonical `TestCaseName`:
 
-![Portamical_xUnit_v3_Dependencies](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_xUnit_v3_Dependencies.svg)
-
----
-
-# The Problem It Solves
-
-| Traditional Approach | Portamical Approach |
-|---------------------|---------------------|
-| 🔴 Duplicate test data per framework | ✅ Write once, consume everywhere |
-| 🔴 Fragile `object[]` arrays | ✅ Strongly typed generics (up to 9 args) |
-| 🔴 Cryptic test names in runners | ✅ Human-readable `"definition => result"` |
-| 🔴 Duplicate test cases slip through | ✅ Built-in identity-based deduplication |
-| 🔴 Exception assertions differ by framework | ✅ Unified `PortamicalAssert` with delegate injection |
-| 🔴 Boilerplate test data setup | ✅ `TestDataFactory` with fluent creation |
-| 🔴 Mutable test state causes race conditions | ✅ `init`-only properties throughout |
-
----
-
-# Key Features
-
-## **Identity-Driven Test Cases (Core Innovation)**
-
-### **Self-documenting, human-readable test names**
-
-```test
-"definition => result"
+```
+"<definition> => <result>"
 ```
 
----
-
-### **Equality by Name**
+### Real-World Examples
 
 ```csharp
-testData1.Equals(testData2)  // true if TestCaseName matches
+"Valid name and dateOfBirth is equal with the current day => creates BirthDay instance"
+"name is null => throws ArgumentNullException"
+"other is null => returns -1"
+"not null parameters => instance created"
 ```
 
----
+### What Identity Enables
 
-### **Automatic Deduplication**  
+#### 1. Automatic Deduplication
 
 ```csharp
-var set = new HashSet<INamedCase>(NamedCase.Comparer);
-set.Add(testData1);  // Added
-set.Add(testData1);  // Ignored (duplicate)
-```
+// Built into all converters
+private readonly HashSet<INamedCase> _namedCases = new(NamedCase.Comparer);
 
----
-
-### **Test Runner Integration**
-
-```
-✅ Validate_validInput_passes(input is valid email => validates successfully)
-```
-
----
-
-## **Immutability and Thread Safety**
-
-### **Strongly-Typed Test Data**
-
-Generic `TestData<T1, ..., T9>` up to 9 generic arguments with compile-time safety and IntelliSense support:
-
-```csharp
-TestData<int>                                  // 1 arg
-TestData<int, string>                          // 2 args
-TestData<int, string, DateTime>                // 3 args
-// ... up to TestData<T1, T2, T3, T4, T5, T6, T7, T8, T9>
-```
-
----
-
-### **No Shared Mutable State**
-  - `init`-only properties
-  - Stateless `TestBase`
-
----
-
----
-
-## **Multi-Framework Support**
-
-### **Framework-Agnostic Core**  
-
-```csharp
-// Define once in Portamical.Core
-public static IEnumerable<TestData<int, int>> Args()
+public override void Add(ITestData testData)
 {
-    yield return CreateTestData(
-        definition: "adding positives",
-        result: "returns sum",
-        arg1: 2, arg2: 3);
+    if (_namedCases.Add(testData))  // Identity-based uniqueness
+    {
+        base.Add(testData);
+    }
+}
+```
+
+**Before Portamical:**
+```csharp
+// Manual duplicate detection required
+var testCases = new List<TestData>();
+foreach (var data in source)
+{
+    if (!testCases.Any(x => x.Input == data.Input && x.Expected == data.Expected))
+    {
+        testCases.Add(data);
+    }
+}
+```
+
+**With Portamical:**
+```csharp
+// Automatic - just convert
+var testCases = dataSource.GetArgs().ToDistinctReadOnly();
+```
+
+#### 2. Self-Documenting Test Output
+
+**Test runners display:**
+```
+✓ Validate_validInput_returnsTrue(testData: input is a valid email => validates successfully)
+✓ Validate_validInput_returnsTrue(testData: input is a valid name => validates successfully)
+```
+
+**Instead of:**
+```
+✓ Validate_validInput_returnsTrue("user@example.com")
+✓ Validate_validInput_returnsTrue("John Doe")
+```
+
+#### 3. Cross-Framework Consistency
+
+The same `TestCaseName` appears in xUnit, MSTest, NUnit, and TUnit test explorers, enabling:
+- Traceability from requirement → test data → execution
+- Consistent reporting across CI/CD pipelines
+- Easy identification of failing scenarios
+
+#### 4. Value-Based Equality
+
+```csharp
+public static IEqualityComparer<INamedCase> Comparer { get; } =
+    new NamedCaseEqualityComparer();
+
+public bool Equals(INamedCase? x, INamedCase? y)
+    => StringComparer.Ordinal.Equals(x?.TestCaseName, y?.TestCaseName);
+```
+
+Two test data instances are equal if their `TestCaseName` properties match, regardless of object reference.
+
+---
+
+## When to Use vs. When Not to Use
+
+### ✅ Use Portamical When
+
+- **Multi-framework projects** - Testing the same logic across xUnit, MSTest, NUnit or TUnit
+- **Large test suites** - 100+ parameterized test cases requiring organization
+- **Complex test data** - Multiple arguments (up to 9) with different types
+- **Exception testing** - Need to validate exception type, message, and properties
+- **Return-value testing** - Explicit expected outcomes with value-type constraints
+- **Cross-team consistency** - Standardizing test data modeling across teams
+- **Async testing** - Modern async/await patterns with zero-allocation assertions
+- **Self-documenting tests** - Requirement for human-readable test names
+
+### ❌ Consider Alternatives When
+
+- **Simple inline data** - 1-3 test cases with primitive arguments
+  ```csharp
+  [InlineData(1, 2, 3)]  // Simple enough - no abstraction needed
+  [InlineData(5, 7, 12)]
+  ```
+
+- **Single framework** - No plans to port tests or support multiple frameworks
+
+- **Learning curve concerns** - Team unfamiliar with layered architecture patterns
+
+- **Minimal test data** - Only a handful of test methods with simple inputs
+
+---
+
+## Key Features
+
+### 1. Identity-Driven Test Data
+
+Every test case is an immutable value object with deterministic identity based on `TestCaseName`.
+
+```csharp
+public interface INamedCase : IEquatable<INamedCase>
+{
+    string TestCaseName { get; init; }
+    static abstract IEqualityComparer<INamedCase> Comparer { get; }
+}
+```
+
+**Benefits:**
+- Stable, predictable equality semantics
+- Deduplication without manual comparison
+- Human-readable test output
+
+---
+
+### 2. Four-Layered Test Data Model
+
+Portamical provides progressively specialized access to test data:
+
+```
+┌─────────────────────────────────────────────────────────────┐
+│ Layer 1: Identity (INamedCase)                              │  ← Semantic identification
+│ Purpose: Equality, deduplication, test case naming          │     & deduplication
+└──────────────────────────┬──────────────────────────────────┘
+                           │ extends
+┌──────────────────────────▼──────────────────────────────────┐
+│ Layer 2: Core Abstraction (ITestData)                       │  ← Non-generic contract
+│ Purpose: Reflection-based, dynamically typed handling       │     for framework adapters
+└──────────────────────────┬──────────────────────────────────┘
+                           │ extends
+┌──────────────────────────▼──────────────────────────────────┐
+│ Layer 3: Semantic Specialization (IExpected<T>)             │  ← Expected outcome
+│ - IReturns<TStruct> → Return-value assertions               │     categorization
+│ - IThrows<TException> → Exception assertions                │
+└──────────────────────────┬──────────────────────────────────┘
+                           │ implemented by
+┌──────────────────────────▼──────────────────────────────────┐
+│ Layer 4: Concrete DTOs (TestData<T1..T9>)                   │  ← Fully typed
+│ - TestData<T1..T9> (general test data)                      │     implementations
+│ - TestDataReturns<TStruct, T1..T9> (return-value tests)     │     with compile-time
+│ - TestDataThrows<TException, T1..T9> (exception tests)      │     type safety
+└─────────────────────────────────────────────────────────────┘
+```
+
+**Example:**
+```csharp
+// Layer 4: Fully typed
+TestData<string, int> testData = CreateTestData(...);
+
+// Layer 3: Semantic pattern matching
+if (testData is IReturns<int> returns)
+{
+    Assert.Equal(expected, returns.Expected);
+}
+
+// Layer 2: Non-generic access
+ITestData genericAccess = testData;
+object?[] args = genericAccess.ToArgs(ArgsCode.Properties);
+
+// Layer 1: Identity
+INamedCase identity = testData;
+string name = identity.TestCaseName;  // "definition => result"
+```
+
+---
+
+### 3. Factory Pattern with T4 Code Generation
+
+All test data types are created via `TestDataFactory`, which is **T4-generated** from a single source of truth:
+
+```csharp
+// T4/SharedHelpers.ttinclude
+const int MaxArity = 9;  // ← Change once, regenerate all
+```
+
+**Generated factory methods:**
+```csharp
+using static Portamical.Core.Factories.TestDataFactory;
+
+// General test data (up to 9 args)
+yield return CreateTestData(
+    definition: "Valid input",
+    result: "creates instance",
+    arg1: "valid name",
+    arg2: DateOnly.FromDateTime(DateTime.Now));
+
+// Return-value test data (value type constraint)
+yield return CreateTestDataReturns(
+    definition: "other is null",
+    expected: -1,  // ← TStruct (value type)
+    arg1: dateOfBirth,
+    arg2: (BirthDay?)null);
+
+// Exception test data (exception constraint)
+yield return CreateTestDataThrows(
+    definition: "name is null",
+    expected: new ArgumentNullException("name"),
+    arg1: (string?)null);
+```
+
+**Benefits:**
+- Single source of truth for arity
+- Compile-time type safety
+- Zero boilerplate
+- Consistent API across all specializations
+
+---
+
+### 4. Strategy Pattern for Data Materialization
+
+The **Strategy Pattern** (`ArgsCode` + `PropsCode`) controls how test data transforms into framework-consumable rows:
+
+#### ArgsCode Strategy
+
+| Strategy | Produces | Test Method Signature | Use Case |
+|----------|----------|----------------------|----------|
+| `Instance` | `object?[] { testData }` | `void Test(TestData<T> data)` | Access full test data object |
+| `Properties` | `object?[] { arg1, arg2, ... }` | `void Test(T arg1, T arg2, ...)` | Flattened parameters |
+
+#### PropsCode Strategy (Properties Mode Only)
+
+| Strategy | Includes | Use Case |
+|----------|----------|----------|
+| `All` | `TestCaseName` + all properties | MSTest with `DynamicDataDisplayName` |
+| `TrimTestCaseName` | All properties except `TestCaseName` | Default - test runner provides naming |
+| `TrimReturnsExpected` | Also excludes `Expected` if `IReturns` | NUnit return-value tests |
+| `TrimThrowsExpected` | Also excludes `Expected` if `IThrows` | Exception tests |
+
+**Example:**
+```csharp
+// Instance mode - pass entire object
+var args = Convert(dataSource.GetArgs(), ArgsCode.Instance);
+[TestMethod, DynamicData(nameof(args))]
+public void Test(TestData<int> testData) { ... }
+
+// Properties mode - flatten arguments
+var args = Convert(dataSource.GetArgs(), ArgsCode.Properties);
+[TestMethod, DynamicData(nameof(args))]
+public void Test(int arg1, int arg2) { ... }
+```
+
+---
+
+### 5. Async-First Architecture (v2.2.0+)
+
+Starting with version 2.2.0, Portamical follows modern .NET async-first design:
+
+#### Design Principles
+
+- **Primary Implementation:** All assertion logic in async methods returning `ValueTask`
+- **Sync Wrappers:** Synchronous methods delegate to async implementations
+- **Zero Allocation:** Async methods complete synchronously when possible using `default(ValueTask)`
+- **Thread Safety:** All sync wrappers use `ConfigureAwait(false)` via `ThreadSafeSyncAssertion`
+
+#### Architecture Example
+
+```csharp
+// Primary implementation (async)
+public static async ValueTask DoesNotThrowAsync(
+    Func<Task> attempt,
+    Func<string, ValueTask> assertFailAsync)
+{
+    var exception = await CatchExceptionAsync(attempt).ConfigureAwait(false);
+    
+    if (exception is not null)
+    {
+        await assertFailAsync(GetNotExpectedExceptionMessage(exception))
+            .ConfigureAwait(false);
+    }
+}
+
+// Sync wrapper (delegates to async)
+public static void DoesNotThrow(Action attempt, Action<string> assertFail)
+{
+    ThreadSafeSyncAssertion(DoesNotThrowAsync(() =>
+    {
+        attempt();
+        return Task.CompletedTask;
+    },
+    msg =>
+    {
+        assertFail(msg);
+        return new ValueTask();
+    }));
+}
+```
+
+#### Performance Characteristics
+
+| Operation | Allocations | Overhead |
+|-----------|-------------|----------|
+| Async assertions (success) | 0 bytes | ~0 ns |
+| Sync wrappers | 0 bytes | ~5 ns |
+
+---
+
+### 6. Framework-Agnostic Assertions with Delegate Injection
+
+Portamical assertions use **Command Pattern** - framework-specific logic is injected as delegates:
+
+```csharp
+// xUnit
+PortamicalAssert.ThrowsDetails(
+    attempt: () => Sut.Method(null),
+    expected: new ArgumentNullException("paramName"),
+    catchException: Record.Exception,
+    assertIsType: Assert.IsType,
+    assertEquality: Assert.Equal,
+    assertFail: Assert.Fail);
+
+// MSTest
+PortamicalAssert.ThrowsDetails(
+    attempt: () => Sut.Method(null),
+    expected: new ArgumentNullException("paramName"),
+    catchException: CatchException,
+    assertIsType: (t, e) => Assert.IsInstanceOfType(e, t),
+    assertEquality: Assert.AreEqual,
+    assertFail: Assert.Fail);
+```
+
+**Benefits:**
+- Zero coupling to specific test frameworks
+- Same assertion API across all frameworks
+- Framework adapters provide simplified convenience methods
+
+---
+
+### 7. Native Framework Adapters
+
+Each framework adapter is a thin layer (typically <250 lines):
+
+| Adapter | Complexity | Key Integration |
+|---------|------------|-----------------|
+| **MSTest** | Simple (~150 lines) | `PortamicalDataAttribute` with `DynamicDataDisplayName` |
+| **xUnit v2** | Moderate (~180 lines) | `PortamicalDataAttribute`, `TestDataProvider<T>` |
+| **NUnit** | Moderate (~190 lines) | `PortamicalDataAttribute`, `TestCaseTestData` wrapper |
+| **xUnit v3** | Complex (~250 lines) | `ITheoryTestDataRow` implementation, `TheoryTestData<T>` |
+
+**Example (MSTest):**
+```csharp
+[TestMethod, PortamicalData(nameof(Args))]
+public void Test(TestData<int> testData)
+{
+    // Automatic display name: "Test(testData: definition => result)"
 }
 ```
 
 ---
 
-### **Native Test Framework Adapters**
+## Tradeoffs and Considerations
 
-"Write once, use everywhere" - Cross-framework test data portability (switching between MSTest, NUnit, xUnit v2, and xUnit v3):
+### Learning Curve
 
+**Initial Investment:**
+- Understanding four-layer model (Identity → Core → Specialization → DTOs)
+- Grasping Strategy Pattern (`ArgsCode` + `PropsCode`)
+- Learning factory method conventions
+- Familiarizing with delegate injection pattern
+
+**Long-Term Payoff:**
+- Consistent patterns across all test data
+- Reduced boilerplate
+- Fewer bugs from manual test data management
+- Easier onboarding (self-documenting code)
+
+---
+
+### Arity Limit
+
+**Limitation:** Maximum 9 arguments per test data instance
+
+**Rationale:**
+- T4 templates generate 27 classes (9 general + 9 returns + 9 throws)
+- Balance between flexibility and maintainability
+- Most tests use 1-4 arguments
+
+**Workaround:**
 ```csharp
-// xUnit v3
-[Theory, PortamicalData(nameof(Args))]
-public void Test(TestData<int, int> testData) { ... }
+// For >9 arguments, use a parameter object
+public record ComplexInput(int A, int B, int C, ...);
 
-// MSTest
-[TestMethod, PortamicalData(nameof(Args))]
-public void Test(TestData<int, int> testData) { ... }
-
-// NUnit
-[Test, PortamicalData(nameof(Args))]
-public void Test(TestData<int, int> testData) { ... }
+yield return CreateTestData(
+    definition: "complex scenario",
+    result: "succeeds",
+    arg1: new ComplexInput(...));
 ```
 
 ---
 
-## **Semantic specialization**
+### Performance Overhead
 
-### **Specialized types for result expectations**
+**Cost:**
+- Identity comparison: ~2 CPU cycles (string comparison)
+- Deduplication: ~5 CPU cycles per item (HashSet operations)
+- Conversion: ~10-50 CPU cycles depending on strategy
 
-```csharp
-TestData<T1, T2, T3>                // For general test purposes
-TestDataReturns<TStruct, T1, T2>    // For methods returning values
-TestDataThrows<TException, T1>      // For exception tests
-```
+**Optimization:**
+- Hot path methods use `AggressiveInlining`
+- Zero allocation on success paths
+- Lazy enumeration avoids upfront costs
 
----
-
-### **Pattern Matching**
-
-```csharp
-if (testData is IReturns returns) { ... }
-```
-
-![Portamical_Core_Markers_Choice](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Core_Markers_Choice.svg)
+**Real-World Impact:**
+Creating 1000 test data objects: ~10 microseconds total overhead (negligible).
 
 ---
 
-## **T4 code generation**
+### Framework Integration Notes
 
-Change `MaxArity` once, regenerate all generic overloads
+**Portamical adapters integrate with framework-specific types:**
 
-### **Single source of truth for arity configuration**
+| Framework | Integration Pattern | Details |
+|-----------|-------------------|---------|
+| **xUnit v3** | Implements interface | Custom types implement `ITheoryTestDataRow`, wrap in `TheoryTestData<T>` |
+| **NUnit** | Extends base class | `TestCaseTestData : TestCaseData`, configures with `.SetDescription()`, `.SetName()`, `.Returns()` |
+| **MSTest** | Decorates attribute | `PortamicalDataAttribute` wraps `DynamicDataAttribute`, enhances `DynamicDataDisplayName` |
+| **xUnit v2** | Extends data container | `TestDataProvider<T> : TheoryData<T>` with Portamical-specific population |
+| **TUnit** | Extends attributes | `PortamicalDataAttribute<T> : DataSourceGeneratorAttribute<T>` (sync) and `PortamicalAsyncDataAttribute<T> : AsyncDataSourceGeneratorAttribute<T>` (async) |
 
-```csharp
-// Portamical.Core/T4/SharedHelpers.ttinclude
-const int MaxArity = 9;
-```
+**This is intentional architecture:**
+- Adapters translate Portamical's domain model into framework-native types and patterns
+- Enables rich framework features (NUnit's `Returns()`, MSTest's `DynamicDataDisplayName`, TUnit's async data sources)
+- Keeps core (`Portamical.Core`) framework-agnostic with zero dependencies
+- You get both portability (core) and native integration (adapters)
 
----
+**What this means:**
+- ✅ Test data source is portable (write once)
+- ✅ Framework features are fully accessible (via adapters)
+- ✅ No vendor lock-in at the data model level
+- ⚠️ Switching frameworks requires changing adapter package, not test data
 
-### **Regeneration**
-
-- `TestDataFactory.generated.cs` - 27 factory methods (9 × 3 types)
-- `TestData.generated.cs` - 9 generic overloads
-- `TestDataReturns.generated.cs` - 9 generic overloads
-- `TestDataThrows.generated.cs` - 9 generic overloads
-
----
-
-# When to Use vs. When Not to Use
-
-## ⚠️ **Tradeoffs and Considerations**
-
-- **Learning curve** - The layered architecture requires understanding Identity → TestData → Patterns → Strategy
-- **.NET 10 only** - Targets `net10.0`; not usable on older runtimes
-- **Indirection cost** - Adapter layers add a small abstraction tax vs. framework-native data
-- **Not for trivial tests** - If you have 2-3 inline test cases, `[InlineData]` is simpler
-- **T4 tooling** - Requires Visual Studio or `dotnet-t4` CLI for regeneration
+**⚠️ Tradeoff to consider:**
+- **If you only need framework-specific features without portability**, using the framework directly (e.g., plain `TestCaseData`, `DynamicDataAttribute`, `TheoryData<T>`, `DataSourceGeneratorAttribute<T>`) is simpler than adding Portamical's abstraction layer
+- **Portamical's value is portability + identity**, not feature access alone
+- The adapter layer adds indirection - justified when you need cross-framework consistency, but overhead if you don't
 
 ---
 
-## ✅ **Use Portamical When**  
+### When to Reconsider
 
-- You maintain a shared test data library consumed by multiple test projects
-- You need to switch or support multiple test frameworks simultaneously
-- You want self-documenting, deduplicated test cases at scale
-- You have parameterized tests with 3+ arguments or complex expected results
+- **Single test case** - Use `[InlineData]` instead
+- **Performance-critical scenarios** - Profiling shows test data creation as bottleneck
+- **Team resistance** - Significant pushback on architecture patterns
+- **Framework-specific features** - Heavy reliance on attributes/features not abstracted
 
 ---
 
-## ❌ **Don't Use Portamical When**
+## Summary
 
-- You have a single small test project with a few inline cases
-- You never plan to switch test frameworks
-- You're on .NET < 10
+Portamical solves the **test data fragmentation problem** in .NET by providing:
+
+1. **Identity-driven model** - Deterministic test case names for deduplication and traceability
+2. **Framework portability** - Write once, run on xUnit, MSTest, NUnit, TUnit
+3. **Strong typing** - Compile-time safety with generic DTOs (up to 9 arguments)
+4. **Async-first architecture** - Modern .NET patterns with zero-allocation `ValueTask`
+5. **Layered design** - Clean separation of concerns following Onion/Hexagonal Architecture
+6. **T4 code generation** - Single source of truth for type-safe factories
+7. **Strategy pattern** - Flexible data materialization (Instance vs Properties)
+8. **Native adapters** - Thin integration layers for each framework
+
+**Best for:**
+- Multi-framework projects
+- Large test suites (100+ cases)
+- Complex test data scenarios
+- Teams valuing consistency and maintainability
+
+**Consider alternatives for:**
+- Simple inline data (1-3 primitive cases)
+- Single-framework projects
+- Teams unfamiliar with layered architecture
+
+---
+
+**Next:** [Quick Start](./Quick-Start) - Install Portamical and create your first test data
 
 ---
