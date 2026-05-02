@@ -7,7 +7,7 @@ Portamical is a **universal, identity-driven test data modeling framework** for 
 - [Portamical Ecosystem](#Portamical-Ecosystem)  
 - [The Problem It Solves](#The-Problem-It-Solves)  
 - [Key Features](#Key-Features)  
-  - [Identity-Driven Test Data(Core Innovation)](#Identity-Driven-Test-Data-Core-Innovation)  
+  - [Identity-Driven Test Data (Core Innovation)](#Identity-Driven-Test-Data-Core-Innovation)  
   - [Four-Layered Test Data Model](#Four-Layered-Test-Data-Model)  
   - [Factory Pattern (with T4 Code Generation)](#Factory-Pattern-with-T4-Code-Generation)  
   - [Strategy Pattern for Data Materialization](#Strategy-Pattern-for-Data-Materialization)  
