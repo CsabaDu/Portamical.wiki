@@ -1,6 +1,6 @@
 # Introduction
 
-Portamical is a **universal, identity-driven test data modeling framework** for .NET that solves the fragmentation problem in parameterized testing. It provides a single, strongly-typed abstraction layer for test datawith native framework adapters that works seamlessly across xUnit v2, xUnit v3, MSTest 4, NUnit 4, and TUnit.
+Portamical is a **universal, identity-driven test data modeling framework** for .NET that solves the fragmentation problem in parameterized testing. It provides a single, strongly-typed abstraction layer for test data with native framework adapters that works seamlessly across xUnit v2, xUnit v3, MSTest 4, NUnit 4, and TUnit.
 
 ---
 
