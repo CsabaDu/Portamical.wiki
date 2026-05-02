@@ -17,7 +17,7 @@ Portamical is a **universal, identity-driven test data modeling framework** for 
   - [Framework-Agnostic Assertions with Delegate Injection](#Framework-Agnostic-Assertions-with-Delegate-Injection)  
   - [Native Framework Adapters](#Native-Framework-Adapters)  
 - [Core Innovation: Identity-Driven Test Cases](#Core-Innovation-Identity-Driven-Test-Cases)  
-  - [Self-Documenting Test Output)](#Self-Documenting-Test-Output)  
+  - [Self-Documenting Test Output](#Self-Documenting-Test-Output)  
   - [Value-Based Equality](#Value-Based-Equality)  
   - [Automatic Deduplication](#Automatic-Deduplication)  
   - [Cross-Framework Consistency](#Cross-Framework-Consistency)  
