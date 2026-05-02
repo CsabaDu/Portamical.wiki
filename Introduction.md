@@ -4,6 +4,15 @@ Portamical is a **universal, identity-driven test data modeling framework** for 
 
 ---
 
+## Table of Contents
+
+- [Portamical Ecosystem](#Portamical-Ecosystem)  
+- [The Problem It Solves](#The-Problem-It-Solves)  
+  - [Traditional Parameterized Testing Pain Points](#Traditional-Parameterized-Testing-Pain-Points)  
+  - [Portamical's Solution](#Portamicals-Solution)  
+
+---
+
 ## Portamical Ecosystem
 
 The Portamical ecosystem consists of:
@@ -43,127 +52,6 @@ All components follow **Onion Architecture** and **Hexagonal Architecture** prin
 | **Factory Pattern** | `TestDataFactory` with fluent named parameters |
 | **Immutability** | All DTOs use `init`-only properties |
 | **Async-First** | `ValueTask`-based assertions with zero-allocation success paths |
-
----
-
-## Core Innovation: Identity-Driven Test Cases
-
-At the heart of Portamical is the concept of **test case identity**. Every test data instance implements `INamedCase` and exposes a canonical `TestCaseName`:
-
-```
-"<definition> => <result>"
-```
-
-### Real-World Examples
-
-```csharp
-"Valid name and dateOfBirth is equal with the current day => creates BirthDay instance"
-"name is null => throws ArgumentNullException"
-"other is null => returns -1"
-"Valid email format => validation succeeds"
-```
-
-### What Identity Enables
-
-#### 1. Automatic Deduplication
-
-```csharp
-// Built into all converters
-private readonly HashSet<INamedCase> _namedCases = new(NamedCase.Comparer);
-
-public override void Add(ITestData testData)
-{
-    if (_namedCases.Add(testData))  // Identity-based uniqueness
-    {
-        base.Add(testData);
-    }
-}
-```
-
-**Before Portamical:**
-```csharp
-// Manual duplicate detection required
-var testCases = new List<TestData>();
-foreach (var data in source)
-{
-    if (!testCases.Any(x => x.Input == data.Input && x.Expected == data.Expected))
-    {
-        testCases.Add(data);
-    }
-}
-```
-
-**With Portamical:**
-```csharp
-// Automatic - just convert
-var testCases = dataSource.GetArgs().ToDistinctReadOnly();
-```
-
-#### 2. Self-Documenting Test Output
-
-**Test runners display:**
-```
-✓ Validate_validInput_returnsTrue(testData: input is a valid email => validates successfully)
-✓ Validate_validInput_returnsTrue(testData: input is a valid name => validates successfully)
-```
-
-**Instead of:**
-```
-✓ Validate_validInput_returnsTrue("user@example.com")
-✓ Validate_validInput_returnsTrue("John Doe")
-```
-
-#### 3. Cross-Framework Consistency
-
-The same `TestCaseName` appears in xUnit, MSTest, NUnit, and TUnit test explorers, enabling:
-- Traceability from requirement → test data → execution
-- Consistent reporting across CI/CD pipelines
-- Easy identification of failing scenarios
-
-#### 4. Value-Based Equality
-
-```csharp
-public static IEqualityComparer<INamedCase> Comparer { get; } =
-    new NamedCaseEqualityComparer();
-
-public bool Equals(INamedCase? x, INamedCase? y)
-    => StringComparer.Ordinal.Equals(x?.TestCaseName, y?.TestCaseName);
-```
-
-Two test data instances are equal if their `TestCaseName` properties match, regardless of object reference.
-
----
-
-## When to Use vs. When Not to Use
-
-### ✅ Use Portamical When
-
-- **Multi-framework projects** - Testing the same logic across xUnit, MSTest, NUnit, or TUnit
-- **Large test suites** - 100+ parameterized test cases requiring organization and maintenance
-- **Complex test data** - Multiple arguments (up to 9) with different types
-- **Exception testing** - Need to validate exception type, message, and properties consistently
-- **Return-value testing** - Explicit expected outcomes with value-type constraints
-- **Cross-team consistency** - Standardizing test data modeling across teams or organizations
-- **Async testing** - Modern async/await patterns with zero-allocation assertions
-- **Self-documenting tests** - Requirement for human-readable test names in test explorers and CI/CD reports
-- **Test data reusability** - Same test scenarios used across multiple test classes or projects
-- **Deduplication requirements** - Need to eliminate duplicate test cases automatically
-- **Type safety is critical** - Compile-time guarantees prevent runtime casting errors
-- **Framework migration planned** - Anticipating future switch between test frameworks
-
-### ❌ Consider Alternatives When
-
-- **Simple inline data** - 1-3 test cases with primitive arguments
-  ```csharp
-  [InlineData(1, 2, 3)]  // Simple enough - no abstraction needed
-  [InlineData(5, 7, 12)]
-  ```
-
-- **Single framework** - No plans to port tests or support multiple frameworks
-
-- **Learning curve concerns** - Team unfamiliar with layered architecture patterns
-
-- **Minimal test data** - Only a handful of test methods with simple inputs
 
 ---
 
@@ -433,6 +321,126 @@ public void Test(TestData<int> testData)
 
 ---
 
+## Core Innovation: Identity-Driven Test Cases
+
+At the heart of Portamical is the concept of **test case identity**. Every test data instance implements `INamedCase` and exposes a canonical `TestCaseName`:
+
+```
+"<definition> => <result>"
+```
+
+### Real-World Examples
+
+```csharp
+"Valid name and dateOfBirth is equal with the current day => creates BirthDay instance"
+"name is null => throws ArgumentNullException"
+"other is null => returns -1"
+```
+
+### What Identity Enables
+
+#### 1. Automatic Deduplication
+
+```csharp
+// Built into all converters
+private readonly HashSet<INamedCase> _namedCases = new(NamedCase.Comparer);
+
+public override void Add(ITestData testData)
+{
+    if (_namedCases.Add(testData))  // Identity-based uniqueness
+    {
+        base.Add(testData);
+    }
+}
+```
+
+**Before Portamical:**
+```csharp
+// Manual duplicate detection required
+var testCases = new List<TestData>();
+foreach (var data in source)
+{
+    if (!testCases.Any(x => x.Input == data.Input && x.Expected == data.Expected))
+    {
+        testCases.Add(data);
+    }
+}
+```
+
+**With Portamical:**
+```csharp
+// Automatic - just convert
+var testCases = dataSource.GetArgs().ToDistinctReadOnly();
+```
+
+#### 2. Self-Documenting Test Output
+
+**Test runners display:**
+```
+✓ Validate_validInput_returnsTrue(testData: input is a valid email => validates successfully)
+✓ Validate_validInput_returnsTrue(testData: input is a valid name => validates successfully)
+```
+
+**Instead of:**
+```
+✓ Validate_validInput_returnsTrue("user@example.com")
+✓ Validate_validInput_returnsTrue("John Doe")
+```
+
+#### 3. Cross-Framework Consistency
+
+The same `TestCaseName` appears in xUnit, MSTest, NUnit, and TUnit test explorers, enabling:
+- Traceability from requirement → test data → execution
+- Consistent reporting across CI/CD pipelines
+- Easy identification of failing scenarios
+
+#### 4. Value-Based Equality
+
+```csharp
+public static IEqualityComparer<INamedCase> Comparer { get; } =
+    new NamedCaseEqualityComparer();
+
+public bool Equals(INamedCase? x, INamedCase? y)
+    => StringComparer.Ordinal.Equals(x?.TestCaseName, y?.TestCaseName);
+```
+
+Two test data instances are equal if their `TestCaseName` properties match, regardless of object reference.
+
+---
+
+## When to Use vs. When Not to Use
+
+### ✅ Use Portamical When
+
+- **Multi-framework projects** - Testing the same logic across xUnit, MSTest, NUnit, or TUnit
+- **Large test suites** - 100+ parameterized test cases requiring organization and maintenance
+- **Complex test data** - Multiple arguments (up to 9) with different types
+- **Exception testing** - Need to validate exception type, message, and properties consistently
+- **Return-value testing** - Explicit expected outcomes with value-type constraints
+- **Cross-team consistency** - Standardizing test data modeling across teams or organizations
+- **Async testing** - Modern async/await patterns with zero-allocation assertions
+- **Self-documenting tests** - Requirement for human-readable test names in test explorers and CI/CD reports
+- **Test data reusability** - Same test scenarios used across multiple test classes or projects
+- **Deduplication requirements** - Need to eliminate duplicate test cases automatically
+- **Type safety is critical** - Compile-time guarantees prevent runtime casting errors
+- **Framework migration planned** - Anticipating future switch between test frameworks
+
+### ❌ Consider Alternatives When
+
+- **Simple inline data** - 1-3 test cases with primitive arguments
+  ```csharp
+  [InlineData(1, 2, 3)]  // Simple enough - no abstraction needed
+  [InlineData(5, 7, 12)]
+  ```
+
+- **Single framework** - No plans to port tests or support multiple frameworks
+
+- **Learning curve concerns** - Team unfamiliar with layered architecture patterns
+
+- **Minimal test data** - Only a handful of test methods with simple inputs
+
+---
+
 ## Tradeoffs and Considerations
 
 ### Learning Curve
@@ -515,18 +523,9 @@ Creating 1000 test data objects: ~10 microseconds total overhead (negligible).
 - ⚠️ Switching frameworks requires changing adapter package, not test data
 
 **Tradeoff to consider:**
-- **If you only need framework-specific features without portability**, using the framework directly (e.g., plain `TestCaseData`, `DynamicDataAttribute`, `TheoryData<T>`, `DataSourceGeneratorAttribute<T>`) is simpler than adding Portamical's abstraction layer
 - **Portamical's value is portability + identity**, not feature access alone
 - The adapter layer adds indirection - justified when you need cross-framework consistency, but overhead if you don't
-
----
-
-### When to Reconsider
-
-- **Single test case** - Use `[InlineData]` instead
-- **Performance-critical scenarios** - Profiling shows test data creation as bottleneck
-- **Team resistance** - Significant pushback on architecture patterns
-- **Framework-specific features** - Heavy reliance on attributes/features not abstracted
+- **If you only need framework-specific features without portability**, using the framework directly (e.g., plain `TestCaseData`, `DynamicDataAttribute`, `TheoryData<T>`, `DataSourceGeneratorAttribute<T>`) is simpler than adding Portamical's abstraction layer
 
 ---
 
