@@ -25,7 +25,7 @@ Portamical is a **universal, identity-driven test data modeling framework** for 
   - [Cross-Framework Consistency](#Cross-Framework-Consistency)  
 - [When to Use vs. When Not to Use](#When-to-Use-vs-When-Not-to-Use)  
   - [Use Portamical When](#Use-Portamical-When)  
-  - [Consider Alternatives When](#Consider Alternatives When)  
+  - [Consider Alternatives When](#Consider-Alternatives-When)  
 - [Tradeoffs and Considerations](#Tradeoffs-and-Considerations)  
   - [Learning Curve](#Learning-Curve)  
   - [Arity Limit](#Arity-Limit)  
