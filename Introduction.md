@@ -551,7 +551,7 @@ Portamical solves the **test data fragmentation problem** in .NET by providing:
 **Consider alternatives for:**
 - Simple inline data (1-3 primitive cases)
 - Single-framework projects
-- Teams unfamiliar with layered architecture
+- Teams unfamiliar with architectural patterns
 
 ---
 
