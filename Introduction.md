@@ -51,7 +51,7 @@ All components follow **Onion Architecture** and **Hexagonal Architecture** prin
 
 | Challenge | Impact |
 |-----------|--------|
-| ⚠️ **Framework Lock-In** | Test data tightly coupled to xUnit/MSTest/NUnit-specific attributes and types |
+| ⚠️ **Framework Lock-In** | Test data tightly coupled to xUnit/MSTest/NUnit/TUnit-specific attributes and types |
 | ⚠️ **Duplication Across Projects** | Same test scenarios rewritten for each framework |
 | ⚠️ **Fragile `object[]` Arrays** | No compile-time safety, runtime casting errors, poor debugging |
 | ⚠️ **Manual Test Naming** | Cryptic test output like `Test(1, "foo", true)` instead of meaningful descriptions |
