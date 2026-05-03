@@ -517,10 +517,10 @@ Creating 1000 test data objects: ~10 microseconds total overhead (negligible).
 - You get both portability (core) and native integration (adapters)
 
 **What this means:**
-- ✅ Test data source is portable (write once)
-- ✅ Framework features are fully accessible (via adapters)
-- ✅ No vendor lock-in at the data model level
-- ⚠️ Switching frameworks requires changing adapter package, not test data
+- Test data source is portable (write once)
+- Framework features are fully accessible (via adapters)
+- No vendor lock-in at the data model level
+- Switching frameworks requires changing adapter package, not test data
 
 ---
 
