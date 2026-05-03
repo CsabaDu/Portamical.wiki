@@ -100,6 +100,8 @@ public interface INamedCase : IEquatable<INamedCase>
 
 Portamical provides progressively specialized access to test data:
 
+![Portamical_Core_TestDataLayers](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Core_TestDataLayers.svg)  
+
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │ Layer 1: Identity (INamedCase)                              │  ← Semantic identification
