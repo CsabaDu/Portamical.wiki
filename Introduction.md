@@ -102,31 +102,6 @@ Portamical provides progressively specialized access to test data:
 
 ![Portamical_Core_TestDataLayers](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Core_TestDataLayers.svg)  
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│ Layer 1: Identity (INamedCase)                              │  ← Semantic identification
-│ Purpose: Equality, deduplication, test case naming          │     & deduplication
-└──────────────────────────┬──────────────────────────────────┘
-                           │ extends
-┌──────────────────────────▼──────────────────────────────────┐
-│ Layer 2: Core Abstraction (ITestData)                       │  ← Non-generic contract
-│ Purpose: Reflection-based, dynamically typed handling       │     for framework adapters
-└──────────────────────────┬──────────────────────────────────┘
-                           │ extends
-┌──────────────────────────▼──────────────────────────────────┐
-│ Layer 3: Semantic Specialization (IExpected<T>)             │  ← Expected outcome
-│ - IReturns<TStruct> → Return-value assertions               │     categorization
-│ - IThrows<TException> → Exception assertions                │
-└──────────────────────────┬──────────────────────────────────┘
-                           │ implemented by
-┌──────────────────────────▼──────────────────────────────────┐
-│ Layer 4: Concrete DTOs (TestData<T1..T9>)                   │  ← Fully typed
-│ - TestData<T1..T9> (general test data)                      │     implementations
-│ - TestDataReturns<TStruct, T1..T9> (return-value tests)     │     with compile-time
-│ - TestDataThrows<TException, T1..T9> (exception tests)      │     type safety
-└─────────────────────────────────────────────────────────────┘
-```
-
 **Example:**
 ```csharp
 // Layer 4: Fully typed
