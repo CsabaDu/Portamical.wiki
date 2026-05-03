@@ -510,13 +510,13 @@ Creating 1000 test data objects: ~10 microseconds total overhead (negligible).
 | **TUnit** | Extends attributes | `PortamicalDataAttribute<T> : DataSourceGeneratorAttribute<T>` (sync) and `PortamicalAsyncDataAttribute<T> : AsyncDataSourceGeneratorAttribute<T>` (async) |
 
 **This is intentional architecture:**
-- Portamical's value is portability + identity, not feature access alone
 - Adapters translate Portamical's domain model into framework-native types and patterns
 - Enables rich framework features (NUnit's `Returns()`, MSTest's `DynamicDataDisplayName`, TUnit's async data sources)
 - Keeps core (`Portamical.Core`) framework-agnostic with zero dependencies
 - You get both portability (core) and native integration (adapters)
 
 **What this means:**
+- Portamical's value is portability + identity, not feature access alone
 - Test data source is portable (write once)
 - Framework features are fully accessible (via adapters)
 - No vendor lock-in at the data model level
