@@ -11,8 +11,6 @@ Portamical is a **universal, identity-driven test data modeling framework** for 
   - [Four-Layered Test Data Model](#Four-Layered-Test-Data-Model)  
   - [Factory Pattern (with T4 Code Generation)](#Factory-Pattern-with-T4-Code-Generation)  
   - [Strategy Pattern for Data Materialization](#Strategy-Pattern-for-Data-Materialization)  
-    - [ArgsCode Strategy](#ArgsCode-Strategy)  
-    - [PropsCode Strategy  (Properties Mode Only)](#PropsCode-Strategy-Properties-Mode-Only)  
   - [Async-First Architecture (v2.2.0+)](#Async-First-Architecture-v220)  
   - [Framework-Agnostic Assertions with Delegate Injection](#Framework-Agnostic-Assertions-with-Delegate-Injection)  
   - [Native Framework Adapters](#Native-Framework-Adapters)  
@@ -170,22 +168,14 @@ yield return CreateTestDataThrows(
 
 The **Strategy Pattern** (`ArgsCode` + `PropsCode`) controls how test data transforms into framework-consumable rows:
 
-#### ArgsCode Strategy
+**ArgsCode Strategy**
 
 | Strategy | Produces | Test Method Signature | Use Case |
 |----------|----------|----------------------|----------|
 | `Instance` | `object?[] { testData }` | `void Test(TestData<T> data)` | Access full test data object |
 | `Properties` | `object?[] { arg1, arg2, ... }` | `void Test(T arg1, T arg2, ...)` | Flattened parameters |
 
-**Example:**
-```csharp
-// Instance mode - pass entire object
-var args = Convert(dataSource.GetArgs(), ArgsCode.Instance);
-[TestMethod, DynamicData(nameof(args))]
-public void Test(TestData<int> testData) { ... }
-```
-
-#### PropsCode Strategy (Properties Mode Only)
+**PropsCode Strategy** (Properties Mode Only)
 
 | Strategy | Includes | Use Case |
 |----------|----------|----------|
@@ -196,6 +186,11 @@ public void Test(TestData<int> testData) { ... }
 
 **Example:**
 ```csharp
+// Instance mode - pass entire object
+var args = Convert(dataSource.GetArgs(), ArgsCode.Instance);
+[TestMethod, DynamicData(nameof(args))]
+public void Test(TestData<int> testData) { ... }
+
 // Properties mode - flatten arguments
 var args = Convert(dataSource.GetArgs(), ArgsCode.Properties, PropsCode.TrimTestCaseName);
 [TestMethod, DynamicData(nameof(args))]
