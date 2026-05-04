@@ -39,8 +39,7 @@ The Portamical ecosystem consists of:
 2. **Portamical** (Shared Module) - Converters, assertions, and base classes
 3. **Framework Adapters** - Thin integration layers for each test framework
 
-![Portamical_Packages_Dependencies]((https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Packages_Dependencies.svg)  
-)  
+![Portamical_Packages_Dependencies](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Packages_Dependencies.svg)  
 
 All components follow **Onion Architecture** and **Hexagonal Architecture** principles, ensuring the core domain remains stable while framework-specific details live at the edges.
 
