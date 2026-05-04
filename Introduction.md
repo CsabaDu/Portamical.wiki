@@ -39,11 +39,9 @@ The Portamical ecosystem consists of:
 2. **Portamical (Shared Module)** - Framework‑independent converters, base assertions, data providers, and foundational test classes built strictly on the Core.
 3. **Framework Adapters** - Thin integration layers for each supported test framework, extending the Shared Module and binding it to the corresponding MSTest, NUnit, xUnit, xUnit v3, or TUnit packages.
 
-![Portamical_Packages_Dependencies_Schema](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Packages_Dependencies_Schema.svg)  
+![Portamical_Packages_Dependencies](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Packages_Dependencies.svg)  
 
 All components - and the ecosystem as a whole - adhere to the principles of **Onion Architecture**, while collectively forming a **Hexagonal Architecture**. This ensures that the core domain remains stable and insulated, with all framework‑specific or infrastructure‑level concerns pushed to the outer layers.
-
-![Portamical_Packages_Dependencies](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Packages_Dependencies.svg)  
 
 ---
 
