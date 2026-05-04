@@ -41,7 +41,7 @@ The Portamical ecosystem consists of:
 
 ![Portamical_Packages_Dependencies](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Packages_Dependencies.svg)  
 
-All components follow **Onion Architecture** and **Hexagonal Architecture** principles, ensuring the core domain remains stable while framework-specific details live at the edges.
+All components - and the ecosystem as a whole - adhere to the principles of **Onion Architecture**, while collectively forming a **Hexagonal Architecture**. This ensures that the core domain remains stable and insulated, with all framework‑specific or infrastructure‑level concerns pushed to the outer layers.
 
 ---
 
