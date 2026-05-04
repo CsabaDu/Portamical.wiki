@@ -98,7 +98,24 @@ public interface INamedCase : IEquatable<INamedCase>
 
 ### Four-Layered Test Data Model
 
-Portamical provides progressively specialized access to test data:
+Portamical provides progressively specialized access to test data via a four-layered test data model:
+Íme a négy réteg **tömörebb, egységesebb és pontosabb** változata, úgy megfogalmazva, hogy mindegyik réteg szerepe kristálytisztán elkülönüljön, és a típuspéldák is szépen illeszkedjenek a leíráshoz:
+
+---
+
+1. **Identity Layer** — Semantic identification and deduplication (`INamedCase`).
+
+2. **Core Abstraction Layer** — Non‑generic contract for framework adapters (`ITestData`).
+
+3. **Pattern Markers Layer** — Expected‑outcome categorization  
+   Marker interfaces: `IExpected`, `IReturns`, `IThrows`  
+   Constrained contracts: `IExpected<T>`, `IReturns<TStruct>`, `IThrows<TException>`.
+
+4. **Specialization Layer** — Fully typed implementations  
+   - `TestData<T1..T9>` — general test data  
+   - `TestDataReturns<TStruct, T1..T9>` — return‑value tests  
+   - `TestDataThrows<TException, T1..T9>` — exception tests
+
 
 ![Portamical_Core_TestDataLayers](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Core_TestDataLayers.svg)  
 
@@ -108,7 +125,7 @@ Portamical provides progressively specialized access to test data:
 TestData<string, int> testData = CreateTestData(...);
 
 // Layer 3: Semantic pattern matching
-if (testData is IReturns<int> returns)
+if (testData is IReturns returns)
 {
     Assert.Equal(expected, returns.Expected);
 }
