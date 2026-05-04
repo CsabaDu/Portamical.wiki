@@ -103,18 +103,18 @@ Portamical provides progressively specialized access to test data via a four-lay
 
 ---
 
-1. **Identity Layer** — Semantic identification and deduplication (`INamedCase`).
+1. **Identity Layer** - Semantic identification and deduplication (`INamedCase`).
 
-2. **Core Abstraction Layer** — Non‑generic contract for framework adapters (`ITestData`).
+2. **Core Abstraction Layer** - Non‑generic contract for framework adapters (`ITestData`).
 
-3. **Pattern Markers Layer** — Expected‑outcome categorization  
+3. **Pattern Markers Layer** - Expected‑outcome categorization  
    Marker interfaces: `IExpected`, `IReturns`, `IThrows`  
    Constrained contracts: `IExpected<T>`, `IReturns<TStruct>`, `IThrows<TException>`.
 
-4. **Specialization Layer** — Fully typed implementations  
-   - `TestData<T1..T9>` — general test data  
-   - `TestDataReturns<TStruct, T1..T9>` — return‑value tests  
-   - `TestDataThrows<TException, T1..T9>` — exception tests
+4. **Specialization Layer** - Fully typed implementations  
+   - `TestData<T1..T9>` - general test data  
+   - `TestDataReturns<TStruct, T1..T9>` - return‑value tests  
+   - `TestDataThrows<TException, T1..T9>` - exception tests
 
 
 ![Portamical_Core_TestDataLayers](https://raw.githubusercontent.com/CsabaDu/Portamical/refs/heads/master/_Images/Portamical_Core_TestDataLayers.svg)  
