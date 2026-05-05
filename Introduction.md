@@ -9,6 +9,7 @@ Portamical is a **universal, identity-driven test data modeling framework** for 
 - [Key Features](#Key-Features)  
   - [Identity-Driven Test Data (Core Innovation)](#Identity-Driven-Test-Data-Core-Innovation)  
   - [Four-Layered Test Data Model](#Four-Layered-Test-Data-Model)  
+  - [T4 Code Generation: Single Source of Truth](#T4-Code-Generation-Single-Source-of-Truth)
   - [Factory Pattern (with T4 Code Generation)](#Factory-Pattern-with-T4-Code-Generation)  
   - [Strategy Pattern for Data Materialization](#Strategy-Pattern-for-Data-Materialization)  
   - [Async-First Architecture (v2.2.0+)](#Async-First-Architecture-v220)  
@@ -94,6 +95,8 @@ public interface INamedCase : IEquatable<INamedCase>
 - Deduplication without manual comparison
 - Human-readable test output
 
+
+
 ---
 
 ### Four-Layered Test Data Model
@@ -138,14 +141,61 @@ string name = identity.TestCaseName;  // "definition => result"
 
 ---
 
-### Factory Pattern (with T4 Code Generation)
+### T4 Code Generation: Single Source of Truth
 
-All test data types are created via `TestDataFactory`, which is **T4-generated** from a single source of truth:
+Portamical uses **T4 (Text Template Transformation Toolkit)** to generate all test data types and factory methods from a single configuration constant:
 
 ```csharp
 // T4/SharedHelpers.ttinclude
-const int MaxArity = 9;  // ← Change once, regenerate all
+const int MaxArity = 9;  // ← Change once, regenerate everything
 ```
+
+**What gets generated:**
+
+| Generated Artifact | Count |
+|-------------------|-------|
+| **Test data types** (general, returns, throws) | 27 |
+| **Factory methods** (all variants) | 27 |
+| **Total** | **54** |
+
+**Type-Factory Alignment Example:**
+```csharp
+// Generated type (Arity 3)
+public sealed record TestData<T1, T2, T3> : TestData, ITestData
+{
+    public required T1 Arg1 { get; init; }
+    public required T2 Arg2 { get; init; }
+    public required T3 Arg3 { get; init; }
+}
+
+// Generated factory method (Arity 3)
+public static TestData<T1, T2, T3> CreateTestData<T1, T2, T3>(
+    string definition,
+    string result,
+    T1 arg1,
+    T2 arg2,
+    T3 arg3)
+=> new() { TestCaseName = ..., Arg1 = arg1, Arg2 = arg2, Arg3 = arg3 };
+```
+
+**Benefits:**
+- **Compile-time correctness** - Type-factory mismatches impossible
+- **Zero boilerplate** - No manual DTO coding
+- **Easy evolution** - Change `MaxArity`, regenerate, done
+- **Consistent API** - Same patterns across all 27 type families
+
+**Evolution Example:**
+```csharp
+const int MaxArity = 12;  // ← One line change
+// Regenerate → 36 types + 36 factories
+// Existing 1-9 arity code unaffected
+```
+
+---
+
+### Factory Pattern (with T4 Code Generation)
+
+All test data types are created via `TestDataFactory`, which is T4-generated from the single source of truth discussed above.
 
 **Generated factory methods:**
 ```csharp
