@@ -324,6 +324,7 @@ Portamical assertions use **Command Pattern** - framework-specific logic is inje
 
 ```csharp
 // xUnit
+// All required delegates are provided directly by the test framework
 PortamicalAssert.ThrowsDetails(
     attempt: () => Sut.Method(null),
     expected: new ArgumentNullException("paramName"),
@@ -333,12 +334,13 @@ PortamicalAssert.ThrowsDetails(
     assertFail: Assert.Fail);
 
 // MSTest
+// Portamical supplies the missing delegates through helper methods
 PortamicalAssert.ThrowsDetails(
     attempt: () => Sut.Method(null),
     expected: new ArgumentNullException("paramName"),
-    catchException: CatchException,
-    assertIsType: IsTypeOf,                   // MSTest adapter method (exact type check)
-    assertEquality: AssertEquality<string>(), // Factory method for Assert.AreEqual delegate
+    catchException: CatchException,           // Portamical helper for framework‑agnostic exception capture
+    assertIsType: IsTypeOf,                   // MSTest adapter for exact type checking
+    assertEquality: AssertEquality<string>(), // Factory for an Assert.AreEqual-compatible delegate
     assertFail: Assert.Fail);
 ```
 
