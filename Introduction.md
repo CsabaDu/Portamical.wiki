@@ -100,8 +100,6 @@ public interface INamedCase : IEquatable<INamedCase>
 
 Portamical provides progressively specialized access to test data via a four-layered test data model:
 
----
-
 1. **Identity Layer** - Semantic identification and deduplication (`INamedCase`).
 
 2. **Core Abstraction Layer** - Non‑generic contract for framework adapters (`ITestData`).
