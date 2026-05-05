@@ -95,7 +95,7 @@ public interface INamedCase : IEquatable<INamedCase>
 - Deduplication without manual comparison
 - Human-readable test output
 
-
+This identity‑driven model is the foundation of the entire ecosystem. A dedicated section later will introduce the full **Core Innovation** in detail, including how identity, immutability, and type‑safety propagate through all layers of Portamical.
 
 ---
 
