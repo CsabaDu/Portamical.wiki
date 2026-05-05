@@ -99,7 +99,6 @@ public interface INamedCase : IEquatable<INamedCase>
 ### Four-Layered Test Data Model
 
 Portamical provides progressively specialized access to test data via a four-layered test data model:
-Íme a négy réteg **tömörebb, egységesebb és pontosabb** változata, úgy megfogalmazva, hogy mindegyik réteg szerepe kristálytisztán elkülönüljön, és a típuspéldák is szépen illeszkedjenek a leíráshoz:
 
 ---
 
