@@ -36,7 +36,7 @@ Portamical is a **universal, identity-driven test data modeling framework** for 
 
 The Portamical ecosystem consists of:
 
-1. **Portamical.Core** - Framework‑agnostic domain kernel containing the full immutable data model and its contracts, with zero external dependencies.
+1. **Portamical.Core** - Framework‑agnostic domain kernel containing the full immutable data model and its contracts and factories, with zero external dependencies.
 2. **Portamical (Shared Module)** - Framework‑independent converters, base assertions, data providers, and foundational test classes built strictly on the Core.
 3. **Framework Adapters** - Thin integration layers for each supported test framework, extending the Shared Module and binding it to the corresponding MSTest, NUnit, xUnit, xUnit v3, or TUnit packages.
 
