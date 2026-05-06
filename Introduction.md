@@ -127,7 +127,7 @@ TestData<string, int> testData = CreateTestData(...);
 // Layer 3: Semantic pattern matching
 if (testData is IReturns returns)
 {
-    Assert.Equal(expected, returns.Expected);
+    Assert.Equal(expected, returns.GetExpected());
 }
 
 // Layer 2: Non-generic access
