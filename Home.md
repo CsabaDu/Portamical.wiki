@@ -19,8 +19,8 @@ Portamical is the **test data abstraction layer** missing from the .NET testing 
 - **[Quick Start](./Quick-Start)** - Install, create test data, and run your first tests  
 
 ### Architecture & Design  
-- **[Portamical Ecosystem](./Portamical-Ecosystem)** - Architecture overview, modules, and design patterns  
 - **[Portamical.Core](./Portamical.Core)** - Four-layered test data model, factories, and T4 code generation  
+- **[Portamical Ecosystem](./Portamical-Ecosystem)** - Architecture overview, modules, and design patterns  
 
 ### Framework Adapters  
 - **[Portamical (Shared Module)](./Portamical-Shared)** - Converters, assertions, and base classes  
